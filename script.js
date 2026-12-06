@@ -4,6 +4,31 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.body.classList.add('page-ready');
 
+const emailCtas = document.querySelectorAll('.email-cta');
+const desktopEmailQuery = window.matchMedia('(min-width: 761px)');
+
+const updateEmailCtas = () => {
+  const isDesktop = desktopEmailQuery.matches;
+
+  emailCtas.forEach((link) => {
+    link.href = isDesktop ? link.dataset.desktopHref : link.dataset.mobileHref;
+
+    if (isDesktop) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    }
+  });
+};
+
+if (emailCtas.length) {
+  updateEmailCtas();
+  desktopEmailQuery.addEventListener('change', updateEmailCtas);
+  window.addEventListener('resize', updateEmailCtas, { passive: true });
+}
+
 if (navToggle && siteNav) {
   const closeMenu = () => {
     siteNav.classList.remove('is-open');
