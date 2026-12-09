@@ -658,6 +658,120 @@ button:focus-visible {
 .tech-list { display: flex; flex-wrap: wrap; gap: 7px; }
 .tech-list li { border-color: rgba(40, 127, 208, 0.2); color: #256da9; }
 
+.certificates-section { background: #eef2f5; color: #111820; }
+.certificates-heading { margin-bottom: 52px; }
+.certificates-heading h2 { font-size: 52px; }
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.certificate-card {
+  overflow: hidden;
+  border: 1px solid rgba(16, 22, 29, 0.1);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 16px 44px rgba(34, 50, 67, 0.08);
+}
+.certificate-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid rgba(16, 22, 29, 0.08);
+  background: #dde4ea;
+  cursor: zoom-in;
+}
+.certificate-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.certificate-card:hover .certificate-preview img { transform: scale(1.025); }
+.certificate-info {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+}
+.certificate-type {
+  color: #708087;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+.certificate-info h3 {
+  margin: 14px 0 5px;
+  color: #131a22;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.certificate-info p {
+  margin: 0;
+  color: #64707d;
+  font-size: 12px;
+}
+.certificate-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 0 0;
+  border: 0;
+  background: transparent;
+  color: #1d547f;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.certificate-dialog {
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: #10151c;
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+.certificate-dialog::backdrop { background: rgba(4, 7, 10, 0.78); backdrop-filter: blur(8px); }
+.certificate-dialog-bar {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 12px 10px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.certificate-dialog-title {
+  margin: 0;
+  font-size: 13px;
+}
+.certificate-dialog-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.certificate-dialog-image {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 92px);
+  object-fit: contain;
+  background: #fff;
+}
+
 .skills-section { background: var(--silver); color: #111820; }
 .skills-heading { margin-bottom: 52px; }
 .skills-heading h2 { font-size: 52px; }
@@ -804,6 +918,9 @@ button:focus-visible {
   .project-art { min-height: 390px; }
   .project-content { min-height: 420px; padding: 30px 26px; }
   .project-content h3 { margin-top: 30px; }
+  .certificates-grid { grid-template-columns: 1fr; }
+  .certificates-heading h2 { font-size: 38px; }
+  .certificate-card { max-width: 560px; }
   .skills-grid { grid-template-columns: 1fr; }
   .skill-group, .skill-group + .skill-group { padding: 24px 0; border-left: 0; }
   .skill-group + .skill-group { border-top: 1px solid var(--line-light); }
@@ -842,6 +959,9 @@ button:focus-visible {
   .project-content h3 { margin: 26px 0 9px; font-size: 30px; }
   .project-description { font-size: 13px; }
   .feature-list li, .tech-list li { font-size: 9px; }
+  .certificates-heading { margin-bottom: 34px; }
+  .certificates-grid { gap: 12px; }
+  .certificate-info { min-height: 170px; }
   .skills-heading { margin-bottom: 34px; }
   .contact-inner h2 { font-size: 54px; }
   .footer-wrap { min-height: 100px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 8px; }

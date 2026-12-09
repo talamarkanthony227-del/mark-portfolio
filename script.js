@@ -114,6 +114,27 @@ if (parallaxTarget && !reduceMotion.matches) {
   }, { passive: true });
 }
 
+const certificateDialog = document.querySelector('.certificate-dialog');
+const certificateDialogImage = document.querySelector('.certificate-dialog-image');
+const certificateDialogTitle = document.querySelector('.certificate-dialog-title');
+const certificateDialogClose = document.querySelector('.certificate-dialog-close');
+
+if (certificateDialog && certificateDialogImage && certificateDialogTitle && certificateDialogClose) {
+  document.querySelectorAll('[data-certificate]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      certificateDialogImage.src = trigger.dataset.certificate;
+      certificateDialogImage.alt = trigger.dataset.certificateTitle;
+      certificateDialogTitle.textContent = trigger.dataset.certificateTitle;
+      certificateDialog.showModal();
+    });
+  });
+
+  certificateDialogClose.addEventListener('click', () => certificateDialog.close());
+  certificateDialog.addEventListener('click', (event) => {
+    if (event.target === certificateDialog) certificateDialog.close();
+  });
+}
+
 const yearTarget = document.getElementById('year');
 if (yearTarget) {
   yearTarget.textContent = new Date().getFullYear();
