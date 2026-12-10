@@ -53,6 +53,30 @@ button { color: inherit; font: inherit; }
 
 button, a { -webkit-tap-highlight-color: transparent; }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-links a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: #cbd3dc;
+  font-family: var(--mono);
+  font-size: 10px;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.social-links a span { color: var(--blue); }
+.social-links a:hover { border-color: rgba(112, 184, 255, 0.5); color: var(--white); background: rgba(112, 184, 255, 0.07); }
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--blue);
@@ -374,7 +398,7 @@ button:focus-visible {
   display: grid;
   min-height: 550px;
   place-items: center;
-  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  transform: translate3d(var(--portrait-x, 0px), calc(var(--parallax-y, 0px) + var(--portrait-y, 0px)), 0);
   animation: portrait-arrive 1100ms 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
   will-change: transform;
 }
@@ -606,10 +630,16 @@ button:focus-visible {
   border-radius: 24px;
   background: var(--white);
   box-shadow: 0 20px 70px rgba(34, 50, 67, 0.08);
-  transition: transform 300ms ease, box-shadow 300ms ease;
+  transform: perspective(1200px) translateY(0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, box-shadow 300ms ease;
+  will-change: transform;
 }
 
-.project-card:hover { transform: translateY(-4px); box-shadow: 0 28px 80px rgba(34, 50, 67, 0.15); }
+.project-card:hover {
+  transform: perspective(1200px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  box-shadow: 0 28px 80px rgba(34, 50, 67, 0.15);
+}
 
 .project-art {
   position: relative;
@@ -1112,6 +1142,7 @@ button:focus-visible {
   }
 
   .reveal { opacity: 1; transform: none; }
+  .project-card, .project-card:hover { transform: none; will-change: auto; }
   .hero-portrait-wrap { transform: none !important; will-change: auto; }
 }
 

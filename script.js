@@ -101,17 +101,56 @@ if (reduceMotion.matches || !('IntersectionObserver' in window)) {
 
 const parallaxTarget = document.querySelector('[data-parallax]');
 if (parallaxTarget && !reduceMotion.matches) {
-  let animationFrame = 0;
+  let scrollFrame = 0;
+  let pointerFrame = 0;
 
   window.addEventListener('scroll', () => {
-    if (animationFrame) return;
+    if (scrollFrame) return;
 
-    animationFrame = window.requestAnimationFrame(() => {
+    scrollFrame = window.requestAnimationFrame(() => {
       const offset = Math.min(window.scrollY * 0.045, 28);
       parallaxTarget.style.setProperty('--parallax-y', `${offset}px`);
-      animationFrame = 0;
+      scrollFrame = 0;
     });
   }, { passive: true });
+
+  parallaxTarget.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+
+    if (pointerFrame) return;
+    pointerFrame = window.requestAnimationFrame(() => {
+      const bounds = parallaxTarget.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      parallaxTarget.style.setProperty('--portrait-x', `${x * 8}px`);
+      parallaxTarget.style.setProperty('--portrait-y', `${y * 6}px`);
+      pointerFrame = 0;
+    });
+  });
+
+  parallaxTarget.addEventListener('pointerleave', () => {
+    parallaxTarget.style.setProperty('--portrait-x', '0px');
+    parallaxTarget.style.setProperty('--portrait-y', '0px');
+  });
+}
+
+if (!reduceMotion.matches) {
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.setProperty('--tilt-x', `${y * -3}deg`);
+      card.style.setProperty('--tilt-y', `${x * 3}deg`);
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+  });
 }
 
 const certificateDialog = document.querySelector('.certificate-dialog');
