@@ -100,7 +100,8 @@ if (reduceMotion.matches || !('IntersectionObserver' in window)) {
 }
 
 const parallaxTarget = document.querySelector('[data-parallax]');
-if (parallaxTarget && !reduceMotion.matches) {
+const hasCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+if (parallaxTarget && !reduceMotion.matches && !hasCoarsePointer) {
   let scrollFrame = 0;
   let pointerFrame = 0;
 
